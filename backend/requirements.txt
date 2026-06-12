@@ -1,0 +1,12 @@
+fastapi
+uvicorn
+pydantic
+python-multipart
+sqlalchemy
+python-jose[cryptography]
+passlib[bcrypt]
+httpx
+numpy
+Pillow
+torch
+torchvision

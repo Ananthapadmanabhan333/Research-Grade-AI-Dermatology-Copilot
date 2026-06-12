@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: derm-copilot-frontend
+  labels:
+    app: derm-copilot
+    component: frontend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: derm-copilot
+      component: frontend
+  template:
+    metadata:
+      labels:
+        app: derm-copilot
+        component: frontend
+    spec:
+      containers:
+      - name: frontend
+        image: derm-copilot-frontend:latest # Replace with your registry image
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+        resources:
+          requests:
+            memory: "128Mi"
+            cpu: "100m"
+          limits:
+            memory: "256Mi"
+            cpu: "500m"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: derm-copilot-frontend-svc
+spec:
+  selector:
+    app: derm-copilot
+    component: frontend
+  ports:
+  - port: 80
+    targetPort: 80
+  type: LoadBalancer # Or ClusterIP if using Ingress
