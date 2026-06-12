@@ -43,5 +43,5 @@ This system is designed to support research publications. Evaluation metrics inc
 
 Targeted venues: *Nature Digital Medicine*, *MICCAI*, *ISBI*, *IEEE TMI*.
 
-## 📄 License
-MIT License.
+Built by Ananthapadmanabhan 
+
